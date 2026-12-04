@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>An Tín | Quản lý tài chính SME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="loginScreen" class="login-screen">
+      <div class="login-card">
+        <div class="login-header">
+          <div class="brand-mark login-brand">A</div>
+          <h2 id="loginBrandName">An Tín</h2>
+          <p>Hệ thống quản lý tài chính SME</p>
+        </div>
+
+        <form id="loginForm">
+          <label>
+            Vai trò
+            <select id="roleSelect">
+              <option value="employee">Nhân viên</option>
+              <option value="manager">Quản lý</option>
+              <option value="ceo">CEO</option>
+              <option value="admin">Quản trị viên</option>
+            </select>
+          </label>
+
+          <label>
+            Email
+            <input id="emailInput" type="email" value="nhanvien1@flowledger.vn" required />
+          </label>
+
+          <label>
+            Mật khẩu
+            <input id="passwordInput" type="password" value="123456" required />
+          </label>
+
+          <button type="submit" class="primary-btn full">Đăng nhập</button>
+        </form>
+
+        <div class="login-hint">
+          <small>Demo account:</small>
+          <ul>
+            <li>Nhân viên 1: nhanvien1@flowledger.vn / 123456</li>
+            <li>Nhân viên 2: nhanvien2@flowledger.vn / 123456</li>
+            <li>Nhân viên 3: nhanvien3@flowledger.vn / 123456</li>
+            <li>Nhân viên 4: nhanvien4@flowledger.vn / 123456</li>
+            <li>Nhân viên 5: nhanvien5@flowledger.vn / 123456</li>
+            <li>Quản lý: quanly@flowledger.vn / 123456</li>
+            <li>CEO: ceo@flowledger.vn / 123456</li>
+            <li>Quản trị viên: admin@flowledger.vn / 123456</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="appShell" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div>
+            <h1 id="brandName">An Tín</h1>
+            <span>Tài chính doanh nghiệp SME</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a class="nav-item active" href="#" data-target="dashboard">
+            <span>◫</span> Tổng quan
+          </a>
+          <a class="nav-item" href="#" data-target="revenue">
+            <span>◌</span> Doanh thu
+          </a>
+          <a class="nav-item" href="#" data-target="expenses">
+            <span>◍</span> Chi phí
+          </a>
+          <a class="nav-item" href="#" data-target="accounts">
+            <span>◐</span> Tài khoản
+          </a>
+          <a class="nav-item" href="#" data-target="advance">
+            <span>◒</span> Ứng tiền
+          </a>
+          <a class="nav-item" href="#" data-target="reports">
+            <span>◎</span> Báo cáo
+          </a>
+          <a class="nav-item" href="#" data-target="admin">
+            <span>⚙</span> Quản trị
+          </a>
+          <a class="nav-item" href="#" data-target="settings">
+            <span>◍</span> Cài đặt
+          </a>
+        </nav>
+
+        <div class="sidebar-card">
+          <p class="tiny-label">Số dư hiện tại</p>
+          <h3 id="currentBalance">₫0</h3>
+          <div class="mini-row">
+            <span>Tuần này</span>
+            <strong class="positive">+8.4%</strong>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Dashboard quản lý</p>
+            <h2 id="pageTitle">Hệ thống tài chính doanh nghiệp SME</h2>
+          </div>
+
+          <div class="topbar-actions">
+            <div class="search-box">
+              <span>⌕</span>
+              <input id="searchInput" type="text" placeholder="Tìm kiếm..." />
+            </div>
+
+            <button id="notificationBtn" class="secondary-btn small">🔔 Thông báo</button>
+
+            <div class="user-box">
+              <div class="avatar" id="userAvatar">N</div>
+              <div>
+                <strong id="currentUserName">Nhân viên</strong>
+                <small id="currentUserRole">Role</small>
+              </div>
+            </div>
+
+            <button id="logoutBtn" class="secondary-btn">Đăng xuất</button>
+          </div>
+        </header>
+
+        <div id="notificationPanel" class="notification-panel hidden">
+          <div class="notification-header">
+            <h4>Thông báo</h4>
+          </div>
+          <div id="notificationList" class="notification-list"></div>
+        </div>
+
+        <section id="dashboard" class="page-section active">
+          <section class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="label">Doanh thu</span>
+                <span class="chip neutral">Theo kỳ</span>
+              </div>
+              <h3 id="revenueValue">₫0</h3>
+              <small id="revenuePeriodLabel">Tháng dữ liệu</small>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="label">Chi phí</span>
+                <span class="chip neutral">Theo kỳ</span>
+              </div>
+              <h3 id="expenseValue">₫0</h3>
+              <small id="dashboardExpensePeriodLabel">Tháng dữ liệu</small>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="label">Lợi nhuận</span>
+                <span class="chip neutral">Theo kỳ</span>
+              </div>
+              <h3 id="profitValue">₫0</h3>
+              <small id="profitPeriodLabel">Tháng dữ liệu</small>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="label">Tỷ suất</span>
+                <span class="chip neutral">Theo kỳ</span>
+              </div>
+              <h3 id="marginValue">0%</h3>
+              <small id="marginPeriodLabel">Tháng dữ liệu</small>
+            </article>
+          </section>
+
+          <section class="content-grid">
+            <div class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <p class="tiny-label">Dòng tiền</p>
+                  <h3 id="cashflowTitle">Dòng tiền 6 tháng</h3>
+                </div>
+                <select id="periodSelect">
+                  <option value="6">6 tháng</option>
+                  <option value="12">12 tháng</option>
+                </select>
+              </div>
+              <div id="cashflowChart" class="cashflow-chart"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="tiny-label">Phân bổ</p>
+                  <h3>Chi phí vận hành</h3>
+                </div>
+              </div>
+
+              <div class="donut-wrap">
+                <div id="donutChart" class="donut-chart" aria-label="Phân bổ chi phí theo danh mục"></div>
+                <div id="donutLegend" class="legend"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="bottom-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="tiny-label">Giao dịch</p>
+                  <h3>Danh sách khoản thu/chi</h3>
+                </div>
+                <div class="table-actions">
+                  <select id="filterType">
+                    <option value="all">Tất cả</option>
+                    <option value="income">Thu</option>
+                    <option value="expense">Chi</option>
+                  </select>
+                  <button id="addTransactionBtn" class="primary-btn small" type="button">+ Thêm giao dịch</button>
+                </div>
+              </div>
+
+              <table class="transaction-table">
+                <thead>
+                  <tr>
+                    <th>Loại</th>
+                    <th>Mô tả</th>
+                    <th>Ngày</th>
+                    <th>Người</th>
+                    <th>Số tiền</th>
+                  </tr>
+                </thead>
+                <tbody id="transactionTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="tiny-label">Ngân sách</p>
+                  <h3>Cảnh báo chi phí</h3>
+                </div>
+              </div>
+              <div id="budgetAlerts" class="budget-list"></div>
+            </div>
+          </section>
+        </section>
+
+        <section id="revenue" class="page-section">
+          <div class="module-header">
+            <div>
+              <p class="tiny-label">Doanh thu</p>
+              <h3>Quản lý doanh thu và hóa đơn</h3>
+            </div>
+            <button id="exportRevenueBtn" class="primary-btn small" type="button">+ Xuất báo cáo</button>
+          </div>
+
+          <div class="module-grid">
+            <div class="info-card accent-blue">
+              <span class="card-label">Doanh thu thực tế</span>
+              <h4 id="revenueActual">₫0</h4>
+              <small id="revenueActualPeriodLabel">Tháng dữ liệu</small>
+            </div>
+            <div class="info-card accent-green">
+              <span class="card-label">Hóa đơn chờ thu</span>
+              <h4 id="revenuePending">₫0</h4>
+              <small id="revenuePendingPeriodLabel">Tháng dữ liệu</small>
+            </div>
+            <div class="info-card accent-orange">
+              <span class="card-label">Tỷ lệ thu hồi</span>
+              <h4 id="collectionRate">0%</h4>
+              <small>So với kế hoạch</small>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Danh sách doanh thu theo khách hàng</h3>
+              </div>
+            </div>
+            <table class="transaction-table">
+              <thead>
+                <tr>
+                  <th>Khách hàng</th>
+                  <th>Dịch vụ</th>
+                  <th>Ngày</th>
+                  <th>Trạng thái</th>
+                  <th>Số tiền</th>
+                </tr>
+              </thead>
+              <tbody id="revenueTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="expenses" class="page-section">
+          <div class="module-header">
+            <div>
+              <p class="tiny-label">Chi phí</p>
+              <h3>Chi phí tài chính và vận hành</h3>
+            </div>
+            <button id="addExpenseBtn" class="primary-btn small" type="button">+ Thêm chi phí</button>
+          </div>
+
+          <div class="module-grid">
+            <div class="info-card accent-red">
+              <span class="card-label">Chi phí tháng</span>
+              <h4 id="expenseMonth">₫0</h4>
+              <small id="expenseMonthLabel">Tháng dữ liệu</small>
+            </div>
+            <div class="info-card accent-purple">
+              <span class="card-label">Chi phí cố định</span>
+              <h4 id="fixedExpense">₫0</h4>
+              <small>Nhà cửa, nhân sự</small>
+            </div>
+            <div class="info-card accent-yellow">
+              <span class="card-label">Chi phí biến động</span>
+              <h4 id="variableExpense">₫0</h4>
+              <small>Marketing, vận chuyển</small>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Phân tích chi phí theo danh mục</h3>
+              </div>
+            </div>
+            <table class="transaction-table">
+              <thead>
+                <tr>
+                  <th>Danh mục</th>
+                  <th>Người cung cấp</th>
+                  <th>Tháng</th>
+                  <th>Đã chi</th>
+                  <th>Ngân sách</th>
+                </tr>
+              </thead>
+              <tbody id="expenseTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="accounts" class="page-section">
+          <div class="module-header">
+            <div>
+              <p class="tiny-label">Tài khoản</p>
+              <h3>Quản lý số dư, tiền mặt, nợ phải thu / trả</h3>
+            </div>
+          </div>
+
+          <div class="module-grid">
+            <div class="info-card accent-blue">
+              <span class="card-label">Tiền mặt</span>
+              <h4 id="cashBalance">₫0</h4>
+              <small>Giữ tại ngân hàng</small>
+            </div>
+            <div class="info-card accent-green">
+              <span class="card-label">Phải thu</span>
+              <h4 id="receivableBalance">₫0</h4>
+              <small>Khách hàng nợ</small>
+            </div>
+            <div class="info-card accent-red">
+              <span class="card-label">Phải trả</span>
+              <h4 id="payableBalance">₫0</h4>
+              <small>Nhà cung cấp</small>
+            </div>
+          </div>
+
+          <div class="account-row">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Tài khoản ngân hàng</h3>
+                </div>
+              </div>
+              <div id="bankAccountsList" class="account-list"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Khoản phải thu / phải trả</h3>
+                </div>
+              </div>
+              <div id="arApList" class="account-list tall"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="advance" class="page-section">
+          <div class="module-header">
+            <div>
+              <p class="tiny-label">Ứng tiền</p>
+              <h3>Quản lý đề nghị ứng tiền</h3>
+            </div>
+            <button id="newAdvanceBtn" class="primary-btn small" type="button">+ Tạo yêu cầu</button>
+          </div>
+
+          <div class="module-grid">
+            <div class="info-card accent-blue">
+              <span class="card-label">Yêu cầu chờ duyệt</span>
+              <h4 id="pendingAdvanceCount">0</h4>
+              <small>Đang xử lý</small>
+            </div>
+            <div class="info-card accent-green">
+              <span class="card-label">Đã duyệt</span>
+              <h4 id="approvedAdvanceCount">0</h4>
+              <small>Trong tháng</small>
+            </div>
+            <div class="info-card accent-orange">
+              <span class="card-label">Tổng ứng tiền</span>
+              <h4 id="totalAdvanceAmount">₫0</h4>
+              <small>Giá trị đã ứng</small>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Danh sách đề nghị ứng tiền</h3>
+              </div>
+            </div>
+
+            <table class="transaction-table">
+              <thead>
+                <tr>
+                  <th>Nhân viên</th>
+                  <th>Lý do</th>
+                  <th>Số tiền</th>
+                  <th>Trạng thái</th>
+                  <th>Hành động</th>
+                </tr>
+              </thead>
+              <tbody id="advanceTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="panel activity-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Lịch sử hoạt động</h3>
+              </div>
+            </div>
+            <div id="activityLogList" class="activity-log"></div>
+          </div>
+        </section>
+
+        <section id="reports" class="page-section">
+          <div class="module-header">
+            <div>
+              <p class="tiny-label">Báo cáo</p>
+              <h3>Báo cáo tài chính theo thời gian</h3>
+            </div>
+          </div>
+
+          <div class="module-grid">
+            <div class="info-card accent-blue">
+              <span class="card-label">Lợi nhuận kỳ này</span>
+              <h4 id="grossProfit">₫0</h4>
+              <small>Doanh thu trừ chi phí</small>
+            </div>
+
+            <div class="info-card accent-green">
+              <span class="card-label">Biên lợi nhuận</span>
+              <h4 id="netProfit">₫0</h4>
+              <small>Lợi nhuận trên doanh thu</small>
+            </div>
+
+            <div class="info-card accent-orange">
+              <span class="card-label">ROA ước tính</span>
+              <h4 id="roaValue">0%</h4>
+              <small>Lợi nhuận / tiền mặt và phải thu</small>
+            </div>
+          </div>
+
+          <div class="report-cards">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Phân bổ chi phí</h3>
+                </div>
+              </div>
+              <div id="profitTrendChart" class="mini-chart"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Nhóm KPI tài chính</h3>
+                </div>
+              </div>
+              <div id="kpiList" class="kpi-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="admin" class="page-section">
+          <div class="module-header">
+            <div>
+              <p class="tiny-label">Quản trị viên</p>
+              <h3>Quản lý nhân sự và cấu hình hệ thống</h3>
+            </div>
+          </div>
+
+          <div class="admin-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Danh sách nhân sự</h3>
+                </div>
+              </div>
+              <table class="transaction-table">
+                <thead>
+                  <tr>
+                    <th>Họ tên</th>
+                    <th>Email</th>
+                    <th>Vị trí</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUserTable"></tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Thêm nhân sự</h3>
+                </div>
+              </div>
+              <form id="adminUserForm" class="admin-form">
+                <label>
+                  Họ tên
+                  <input id="adminNameInput" type="text" required />
+                </label>
+                <label>
+                  Email
+                  <input id="adminEmailInput" type="email" required />
+                </label>
+                <label>
+                  Vai trò
+                  <select id="adminRoleInput">
+                    <option value="employee">Nhân viên</option>
+                    <option value="manager">Quản lý</option>
+                    <option value="ceo">CEO</option>
+                    <option value="admin">Quản trị viên</option>
+                  </select>
+                </label>
+                <small class="settings-note">Tài khoản mới dùng mật khẩu demo mặc định `123456`.</small>
+                <button type="submit" class="primary-btn full">Thêm nhân sự</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Log hệ thống</h3>
+              </div>
+            </div>
+            <div id="systemLogList" class="system-log-list"></div>
+          </div>
+        </section>
+
+        <section id="settings" class="page-section">
+          <div class="module-header">
+            <div>
+              <p class="tiny-label">Cài đặt</p>
+              <h3>Thiết lập hệ thống finance SME</h3>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Thông tin doanh nghiệp</h3>
+                </div>
+              </div>
+
+              <div class="settings-form">
+                <label>
+                  Tên doanh nghiệp
+                  <input id="companyNameInput" type="text" value="Công ty tư" />
+                </label>
+                <label>
+                  Mã số thuế
+                  <input id="companyTaxCodeInput" type="text" value="0312345678" />
+                </label>
+                <label>
+                  Địa chỉ
+                  <input id="companyAddressInput" type="text" value="Hà Nội" />
+                </label>
+                <button id="saveSettingsBtn" class="primary-btn" type="button">Lưu thông tin</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Tùy chọn báo cáo</h3>
+                </div>
+              </div>
+
+              <div class="switch-list">
+                <label class="switch-row">
+                  <span>Thông báo chi phí vượt ngân sách</span>
+                  <input id="budgetAlertSetting" type="checkbox" checked />
+                </label>
+                <label class="switch-row">
+                  <span>Nhắc nợ phải thu quá hạn</span>
+                  <input id="receivableReminderSetting" type="checkbox" checked />
+                </label>
+              </div>
+              <p class="settings-note">Bản demo chạy trên trình duyệt không có lịch nền tự động. Có thể xuất báo cáo doanh thu tại mục Doanh thu.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="advanceModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Tạo yêu cầu ứng tiền</h3>
+          <button id="closeAdvanceModal" class="icon-btn" type="button">✕</button>
+        </div>
+
+        <form id="advanceForm">
+          <div class="form-grid">
+            <label>
+              Lý do ứng tiền
+              <input id="advanceReason" type="text" placeholder="VD: Chi phí đi công tác..." required />
+            </label>
+
+            <label>
+              Số tiền
+              <input id="advanceAmount" type="number" min="0" placeholder="0" required />
+            </label>
+
+            <label>
+              Loại chi phí
+              <select id="advanceType">
+                <option value="marketing">Marketing</option>
+                <option value="travel">Đi công tác</option>
+                <option value="salary">Ứng lương</option>
+                <option value="operation">Vận hành</option>
+                <option value="other">Khác</option>
+              </select>
+            </label>
+
+            <label>
+              Mô tả thêm
+              <input id="advanceNote" type="text" placeholder="VD: Phát sinh trong buổi họp khách hàng" />
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="secondary-btn" id="cancelAdvanceBtn">Hủy</button>
+            <button type="submit" class="primary-btn">Gửi yêu cầu</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="advanceDetailModal" class="modal hidden">
+      <div class="modal-card detail-modal">
+        <div class="modal-header">
+          <h3>Chi tiết đề nghị ứng tiền</h3>
+          <button id="closeAdvanceDetailModal" class="icon-btn" type="button">✕</button>
+        </div>
+
+        <div id="advanceDetailContent" class="detail-content"></div>
+
+        <div class="form-actions">
+          <button type="button" class="secondary-btn" id="closeDetailBtn">Đóng</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="transactionModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Thêm giao dịch mới</h3>
+          <button id="closeModalBtn" class="icon-btn" type="button">✕</button>
+        </div>
+
+        <form id="transactionForm">
+          <div class="form-grid">
+            <label>
+              Loại giao dịch
+              <select id="typeInput" required>
+                <option value="income">Thu</option>
+                <option value="expense">Chi</option>
+              </select>
+            </label>
+
+            <label>
+              Danh mục
+              <input id="categoryInput" type="text" placeholder="VD: Doanh thu, Nhân sự..." required />
+            </label>
+
+            <label>
+              Mô tả
+              <input id="descriptionInput" type="text" placeholder="VD: Thanh toán hợp đồng..." required />
+            </label>
+
+            <label>
+              Người / đối tác
+              <input id="partnerInput" type="text" placeholder="VD: Khách hàng ABC" required />
+            </label>
+
+            <label>
+              Số tiền
+              <input id="amountInput" type="number" min="0" placeholder="0" required />
+            </label>
+
+            <label>
+              Ngày
+              <input id="dateInput" type="date" required />
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="secondary-btn" id="cancelBtn">Hủy</button>
+            <button type="submit" class="primary-btn">Lưu giao dịch</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="finance-core.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
